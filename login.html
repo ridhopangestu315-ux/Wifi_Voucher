@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wifi Voucher</title>
+</head>
+<body>
+  <div class="card">
+    <h1>Wifi Voucher</h1>
+    <p>Akses Internet Cepat dan Praktis</p>
+    <h2>Login</h2>
+    <form id="loginform">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
+      <br><br>
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+      <br><br>
+      <button type="submit">Login</button>
+    </form>
+    <p>Belum punya akun? <a href="register.html">Daftar di sini</a></p>
+  </div>
+</body>
+
+<script>
+  const form = document.getElementById("loginform");
+  form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value; 
+
+    if (username === "admin" && password === "admin123") {
+      alert("Login berhasil!");
+      
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Login gagal! Pastikan username dan password benar.");
+    }
+  });
+</script>
+</html>
